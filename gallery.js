@@ -5,11 +5,12 @@ if (viewer && typeof viewer.showModal === 'function') {
   document.querySelectorAll('[data-image]').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
+      const description = document.documentElement.lang==='zh-CN' ? link.dataset.zh : link.dataset.caption;
       fullImage.src = link.dataset.image;
-      fullImage.alt = link.dataset.caption;
+      fullImage.alt = description;
       fullImage.classList.toggle('rotated', link.classList.contains('rotated'));
       fullImage.classList.toggle('rotated-counterclockwise', link.dataset.rotation === '-90');
-      caption.textContent = link.dataset.caption;
+      caption.textContent = description;
       viewer.showModal();
       document.body.classList.add('viewing-image');
     });
