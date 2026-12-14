@@ -1,278 +1,112 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>After Hours — Weiyi's Music Space</title>
-<meta name="description" content="After Hours: Weiyi Li's personal music space, featuring 10 immersive artist pages.">
-<style>
-:root{
-  --bg:#0a0a0a;
-  --bg2:#141414;
-  --fg:#f0f0f0;
-  --muted:#888;
-  --line:rgba(255,255,255,.1);
-  --accent:#e8a0d0;
-  --serif:Georgia,'Times New Roman',serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Hours · Weiyi Li</title>
+<meta name="description" content="Weiyi Li’s personal record collection. Artist photographs, selected albums, listening notes and recent releases.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="groove.svg" type="image/svg+xml">
+<link rel="stylesheet" href="after.css">
+<script src="after.js" defer></script>
+</head><body id="top" class="collection" style="--accent:#ff6049">
+<a href="#main" class="skip"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+<header><div class="wrap bar">
+<a href="#top" class="brand"><svg class="sound" viewBox="0 0 44 32" aria-hidden="true"><rect x="0" y="12.5" height="7" width="3.3" rx="1.65"/><rect x="5" y="7.5" height="17" width="3.3" rx="1.65"/><rect x="10" y="3.5" height="25" width="3.3" rx="1.65"/><rect x="15" y="9.0" height="14" width="3.3" rx="1.65"/><rect x="20" y="1.0" height="30" width="3.3" rx="1.65"/><rect x="25" y="5.5" height="21" width="3.3" rx="1.65"/><rect x="30" y="11.5" height="9" width="3.3" rx="1.65"/><rect x="35" y="7.5" height="17" width="3.3" rx="1.65"/><rect x="40" y="13.0" height="6" width="3.3" rx="1.65"/></svg>After Hours</a>
+<nav><a href="#artists"><span lang="en">Artists</span><span lang="zh-CN">歌手</span></a><a href="#notes"><span lang="en">New &amp; notable</span><span lang="zh-CN">近期动态</span></a>
 
-.scroll-progress{position:fixed;top:0;left:0;z-index:200;height:2px;width:0;background:linear-gradient(90deg,#e8a0d0,#c9a96e,#6cdbde,#b7ef2b);transition:width .1s linear}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.cursor-glow{position:fixed;z-index:90;left:50%;top:50%;width:400px;height:400px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,160,208,.12),transparent 70%);pointer-events:none;mix-blend-mode:screen;transition:opacity .3s}
-
-header{position:fixed;top:0;left:0;right:0;z-index:150;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-header .logo{font-weight:600;letter-spacing:.2em}
-header .logo span{color:var(--muted);font-weight:400;margin-left:8px}
-header nav{display:flex;gap:30px}
-header nav a{transition:opacity .3s}
-header nav a:hover{opacity:.6}
-
-.hero{height:100svh;min-height:720px;position:relative;display:flex;align-items:center;justify-content:center;padding:8vw 5vw;overflow:hidden;text-align:center}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a0a1a 25%,#0a1a1a 50%,#1a1a0a 75%,#0a0a0a 100%);background-size:400% 400%;animation:gradientShift 20s ease infinite}
-@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 0%,rgba(10,10,10,.6) 100%)}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:float 8s ease-in-out infinite}
-.orb-1{width:400px;height:400px;background:#e8a0d0;top:10%;left:10%;animation-delay:0s}
-.orb-2{width:350px;height:350px;background:#6cdbde;bottom:15%;right:10%;animation-delay:-3s}
-.orb-3{width:300px;height:300px;background:#c9a96e;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-5s;opacity:.15}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.1)}}
-.hero-content{position:relative;z-index:2;max-width:900px}
-.kicker{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:30px;animation:fadeUp 1s .2s both}
-h1{font:500 clamp(70px,14vw,200px)/.85 var(--serif);letter-spacing:-.06em;margin:0 0 25px;background:linear-gradient(135deg,#fff 0%,#e8a0d0 30%,#c9a96e 60%,#6cdbde 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fadeUp 1s .4s both,shimmer 8s ease-in-out 1s infinite;background-size:200% 200%}
-@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero-sub{font:400 clamp(20px,2.5vw,32px)/1.3 var(--serif);color:#c0c0c0;max-width:600px;margin:0 auto 40px;animation:fadeUp 1s .6s both}
-.hero-sub em{color:var(--accent);font-style:italic}
-.hero-cn{font-size:15px;color:var(--muted);letter-spacing:.1em;margin-bottom:50px;animation:fadeUp 1s .7s both}
-.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:16px 36px;border:1px solid rgba(255,255,255,.2);border-radius:50px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;transition:all .4s;animation:fadeUp 1s .8s both;cursor:pointer;background:transparent;color:var(--fg)}
-.hero-cta:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
-.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:fadeUp 1s 1s both,bounce 2s 1.8s infinite}
-@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
-
-.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;padding:18px 0;background:var(--bg2)}
-.marquee-inner{display:inline-block;font:italic 500 26px/1 var(--serif);color:var(--muted);animation:marquee 40s linear infinite}
-.marquee-inner span{margin:0 40px;opacity:.4}
-.marquee-inner .name{color:var(--fg);opacity:1}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-section{padding:110px 5vw;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
-.title{font:500 clamp(48px,7vw,110px)/.85 var(--serif);letter-spacing:-.06em;margin:0 0 50px}
-
-.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:end}
-.intro-grid p{font:400 clamp(22px,2.8vw,40px)/1.15 var(--serif);margin:0;color:#d0d0d0}
-.intro-grid p em{color:var(--accent);font-style:italic}
-.meta{display:grid;gap:18px;color:var(--muted);font-size:13px}
-.meta div{border-top:1px solid var(--line);padding-top:14px}
-.meta strong{color:var(--fg);font-weight:500;display:block;margin-bottom:4px}
-
-.artist-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
-.artist-card{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--bg2);cursor:pointer;transition:all .5s cubic-bezier(.2,.7,.2,1)}
-.artist-card:hover{z-index:2}
-.artist-card .card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.7) brightness(.7)}
-.artist-card:hover .card-img{transform:scale(1.08);filter:saturate(1) brightness(.9)}
-.artist-card .card-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85) 100%);transition:opacity .5s}
-.artist-card .card-glow{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
-.artist-card:hover .card-glow{opacity:1}
-.artist-card .card-number{position:absolute;top:20px;left:20px;font:500 14px var(--serif);color:rgba(255,255,255,.5);z-index:2;transition:color .3s}
-.artist-card:hover .card-number{color:var(--card-accent)}
-.artist-card .card-info{position:absolute;bottom:0;left:0;right:0;padding:25px 20px;z-index:2;transform:translateY(10px);transition:transform .5s}
-.artist-card:hover .card-info{transform:translateY(0)}
-.artist-card .card-info h3{font:500 clamp(20px,2vw,28px)/1.1 var(--serif);margin:0 0 6px;transition:color .3s}
-.artist-card:hover .card-info h3{color:var(--card-accent)}
-.artist-card .card-info p{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
-.artist-card .card-enter{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--card-accent);opacity:0;transform:translateY(10px);transition:all .4s .1s}
-.artist-card:hover .card-enter{opacity:1;transform:translateY(0)}
-
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
-.stat{padding:50px 30px;text-align:center;border-right:1px solid var(--line);transition:background .4s}
-.stat:last-child{border-right:0}
-.stat:hover{background:rgba(255,255,255,.03)}
-.stat-num{font:500 clamp(36px,4vw,56px)/1 var(--serif);background:linear-gradient(135deg,#e8a0d0,#c9a96e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-.stat-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-
-.footer-img{height:70svh;min-height:500px;position:relative;background:linear-gradient(0deg,rgba(10,10,10,.8),rgba(10,10,10,.3)),linear-gradient(135deg,#1a0a1a,#0a1a1a,#1a1a0a);background-size:300% 300%;animation:gradientShift 15s ease infinite;display:flex;align-items:flex-end;padding:6vw 5vw;overflow:hidden}
-.footer-img:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(232,160,208,.1),transparent 60%)}
-.footer-img div{position:relative;z-index:2;font:500 clamp(40px,6vw,100px)/.85 var(--serif);letter-spacing:-.05em;color:var(--fg)}
-.footer-img div em{color:var(--accent);font-style:italic}
-.footer-bottom{padding:40px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.05em}
-.footer-bottom a{transition:color .3s}
-.footer-bottom a:hover{color:var(--fg)}
-
-.reveal{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-.reveal-left{opacity:0;transform:translateX(-40px);transition:1s cubic-bezier(.2,.7,.2,1)}
-.reveal-left.on{opacity:1;transform:none}
-.reveal-right{opacity:0;transform:translateX(40px);transition:1s cubic-bezier(.2,.7,.2,1)}
-.reveal-right.on{opacity:1;transform:none}
-
-@media(max-width:1200px){.artist-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.intro-grid{grid-template-columns:1fr;gap:50px}.stats-bar{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(3){border-top:1px solid var(--line)}.artist-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.hero{min-height:640px}section{padding:70px 20px}.artist-grid{grid-template-columns:1fr 1fr}.artist-card .card-info{padding:15px 12px}.artist-card .card-info h3{font-size:16px}.stats-bar{grid-template-columns:1fr 1fr}.stat{padding:30px 15px}.cursor-glow{display:none}header nav{gap:15px}.footer-bottom{flex-direction:column;gap:15px;text-align:center}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cursor-glow{display:none}}
-</style>
-</head>
-<body>
-<div class="scroll-progress"></div>
-<div class="grain"></div>
-<div class="cursor-glow"></div>
-
-<header>
-  <a href="index.html" class="logo">AFTER HOURS<span>BY WEIYI LI</span></a>
-  <nav>
-    <a href="../index.html">Academic ↗</a>
-    <a href="#artists">Artists</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-orb orb-1"></div>
-  <div class="hero-orb orb-2"></div>
-  <div class="hero-orb orb-3"></div>
-  <div class="hero-content">
-    <div class="kicker">Weiyi's Music Space · 10 Artists</div>
-    <h1>After Hours</h1>
-    <div class="hero-sub">Off the clock. <em>On repeat.</em></div>
-    <div class="hero-cn">论文之外，我喜欢的声音。</div>
-    <a href="#artists" class="hero-cta">Explore 10 artists ↓</a>
-  </div>
-  <div class="scroll-hint">Scroll to enter ↓</div>
-</section>
-
-<div class="marquee"><div class="marquee-inner">
-<span class="name">LADY GAGA</span> <span>·</span> <span class="name">RAYE</span> <span>·</span> <span class="name">TATE MCRAE</span> <span>·</span> <span class="name">DOJA CAT</span> <span>·</span> <span class="name">CHARLI XCX</span> <span>·</span> <span class="name">ARIANA GRANDE</span> <span>·</span> <span class="name">THE WEEKND</span> <span>·</span> <span class="name">DUA LIPA</span> <span>·</span> <span class="name">BEYONCÉ</span> <span>·</span> <span class="name">ADELE</span> <span>·</span>
-<span class="name">LADY GAGA</span> <span>·</span> <span class="name">RAYE</span> <span>·</span> <span class="name">TATE MCRAE</span> <span>·</span> <span class="name">DOJA CAT</span> <span>·</span> <span class="name">CHARLI XCX</span> <span>·</span> <span class="name">ARIANA GRANDE</span> <span>·</span> <span class="name">THE WEEKND</span> <span>·</span> <span class="name">DUA LIPA</span> <span>·</span> <span class="name">BEYONCÉ</span> <span>·</span> <span class="name">ADELE</span> <span>·</span>
-</div></div>
-
-<section>
-  <div class="intro-grid">
-    <p class="reveal">Ten artists. Ten worlds. Each page is an <em>immersive experience</em> — photos, stories, timelines, and the songs that define them.</p>
-    <div class="meta reveal">
-      <div><strong>Curated by</strong>Weiyi Li</div>
-      <div><strong>Updated</strong>September 2026</div>
-      <div><strong>Format</strong>Immersive single-page artist profiles</div>
-      <div><strong>Includes</strong>Spotify embeds · visitor stats · HD photography</div>
-    </div>
-  </div>
-</section>
-
-<section id="artists">
-  <div class="eyebrow">The collection · 01—10</div>
-  <h2 class="title reveal">Ten artists.<br>Ten worlds.</h2>
-  <div class="artist-grid">
-    <a class="artist-card reveal" href="lady-gaga/index.html" style="--card-accent:#f16b78">
-      <img class="card-img" src="assets/lady-gaga.jpg" alt="Lady Gaga" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(241,107,120,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">01</span>
-      <div class="card-info"><h3>Lady Gaga</h3><p>POP · ART · THEATRE</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="raye/index.html" style="--card-accent:#c9a96e">
-      <img class="card-img" src="assets/raye.jpg" alt="RAYE" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(201,169,110,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">02</span>
-      <div class="card-info"><h3>RAYE</h3><p>SOUL · JAZZ · R&amp;B</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="tate-mcrae/index.html" style="--card-accent:#8cbdfd">
-      <img class="card-img" src="assets/tate-mcrae.jpg" alt="Tate McRae" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(140,189,253,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">03</span>
-      <div class="card-info"><h3>Tate McRae</h3><p>POP · DANCE · MOVEMENT</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="doja-cat/index.html" style="--card-accent:#ff8dcc">
-      <img class="card-img" src="assets/doja-cat.jpg" alt="Doja Cat" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(255,141,204,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">04</span>
-      <div class="card-info"><h3>Doja Cat</h3><p>RAP · POP · PLAY</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="charli-xcx/index.html" style="--card-accent:#b7ef2b">
-      <img class="card-img" src="assets/charli-xcx.jpg" alt="Charli XCX" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(183,239,43,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">05</span>
-      <div class="card-info"><h3>Charli XCX</h3><p>CLUB · ELECTRONIC</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="ariana-grande/index.html" style="--card-accent:#e8a0d0">
-      <img class="card-img" src="assets/ariana-grande.jpg" alt="Ariana Grande" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(232,160,208,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">06</span>
-      <div class="card-info"><h3>Ariana Grande</h3><p>POP · R&amp;B · HARMONY</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="the-weeknd/index.html" style="--card-accent:#ef5a48">
-      <img class="card-img" src="assets/the-weeknd.jpg" alt="The Weeknd" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(239,90,72,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">07</span>
-      <div class="card-info"><h3>The Weeknd</h3><p>R&amp;B · SYNTH · NIGHT</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="dua-lipa/index.html" style="--card-accent:#6cdbde">
-      <img class="card-img" src="assets/dua-lipa.jpg" alt="Dua Lipa" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(108,219,222,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">08</span>
-      <div class="card-info"><h3>Dua Lipa</h3><p>POP · DISCO · DANCE</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="beyonce/index.html" style="--card-accent:#e7c273">
-      <img class="card-img" src="assets/beyonce.jpg" alt="Beyoncé" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(231,194,115,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">09</span>
-      <div class="card-info"><h3>Beyoncé</h3><p>R&amp;B · DANCE · COUNTRY</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-    <a class="artist-card reveal" href="adele/index.html" style="--card-accent:#d3ad82">
-      <img class="card-img" src="assets/adele.jpg" alt="Adele" loading="lazy">
-      <div class="card-glow" style="background:radial-gradient(ellipse at 50% 100%,rgba(211,173,130,.3),transparent 70%)"></div>
-      <div class="card-overlay"></div>
-      <span class="card-number">10</span>
-      <div class="card-info"><h3>Adele</h3><p>SOUL · POP · PIANO</p><div class="card-enter">Enter ↗</div></div>
-    </a>
-  </div>
-</section>
-
-<div class="stats-bar">
-  <div class="stat reveal"><div class="stat-num" data-count="10">0</div><div class="stat-label">Immersive artist pages</div></div>
-  <div class="stat reveal"><div class="stat-num" data-count="60">0</div><div class="stat-label">Albums featured</div></div>
-  <div class="stat reveal"><div class="stat-num" data-count="120">0</div><div class="stat-label">Curated tracks</div></div>
-  <div class="stat reveal"><div class="stat-num">HD</div><div class="stat-label">Photography throughout</div></div>
+<a href="../index.html" class="academic"><span lang="en">Academic</span><span lang="zh-CN">学术主页</span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+<button id="lang" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+</div></header><main id="main">
+<section class="feature">
+<div class="wrap intro">
+<div class="intro-text">
+<div class="label line"><span lang="en">A record collection by Weiyi Li</span><span lang="zh-CN">李伟义的唱片收藏</span></div>
+<h1>After<br><em>Hours</em></h1>
+<p><span lang="en">Off the clock. On repeat.</span><span lang="zh-CN">论文之外，循环播放。</span></p>
+<div class="cta"><a class="pill" href="#artists"><span lang="en">Explore artists</span><span lang="zh-CN">浏览歌手</span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a><a class="outline" href="#notes"><span lang="en">Latest notes</span><span lang="zh-CN">近期动态</span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
 </div>
-
-<div class="footer-img">
-  <div>OFF THE CLOCK.<br><em>ON REPEAT.</em></div>
+<div class="turntable" role="region" aria-label="Record shelf / 唱片架">
+<div class="deck">
+<div class="disc" aria-hidden="true"><div class="ring"><span></span></div></div>
+<a class="sleeve" href="lady-gaga/index.html"><img width="600" height="600" src="assets/1837310866.jpg" alt="Lady Gaga · MAYHEM" fetchpriority="high"></a>
 </div>
-
-<div class="footer-bottom">
-  <div>Weiyi Li · After Hours · Personal music collection</div>
-  <div><a href="../index.html">Academic homepage ↗</a> · Unofficial fan pages</div>
-</div>
-
-<script>
-const progressBar=document.querySelector('.scroll-progress');
-const updateProgress=()=>{const h=document.documentElement.scrollHeight-innerHeight;progressBar.style.width=h>0?(scrollY/h*100)+'%':'0%'};
-addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
-
-const glow=document.querySelector('.cursor-glow');
-let glowX=innerWidth/2,glowY=innerHeight/2,targetX=glowX,targetY=glowY;
-addEventListener('pointermove',e=>{targetX=e.clientX;targetY=e.clientY});
-(function animateGlow(){glowX+=(targetX-glowX)*.08;glowY+=(targetY-glowY)*.08;glow.style.left=glowX+'px';glow.style.top=glowY+'px';requestAnimationFrame(animateGlow)})();
-
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.12});
-document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
-
-const countObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const target=parseFloat(el.dataset.count);if(!target)return;const duration=1800,start=performance.now();const step=now=>{const p=Math.min((now-start)/duration,1);const eased=1-Math.pow(1-p,3);el.textContent=Math.round(target*eased);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);countObs.unobserve(el)}})},{threshold:.5});
-document.querySelectorAll('.stat-num[data-count]').forEach(el=>countObs.observe(el));
-
-// Stagger card reveals
-document.querySelectorAll('.artist-card').forEach((card,i)=>{card.style.transitionDelay=(i*0.05)+'s'});
-</script>
-<script src="../translate.js" defer></script>
-</body>
-</html>
+<div class="deck-foot"><span class="number">01 <i>/</i> 10</span><a class="record" aria-live="polite" href="lady-gaga/index.html"><strong>MAYHEM</strong><small>Lady Gaga · 2025</small></a>
+<div class="controls"><button data-turn="-1" aria-label="Previous record / 上一张唱片"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+<button id="motion" aria-pressed="true" aria-label="Record rotation / 唱片旋转"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8Z"/></svg></button>
+<button data-turn="1" aria-label="Next record / 下一张唱片"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div></div></div></div></section>
+<section id="artists" class="wrap pad">
+<div class="heading"><h2><span lang="en">The artists</span><span lang="zh-CN">歌手索引</span> <sup>10</sup></h2>
+<div class="switch" hidden><button data-layout="grid" aria-pressed="true" aria-label="Grid / 网格"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button data-layout="list" aria-pressed="false" aria-label="List / 列表"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/></svg></button></div></div>
+<div class="shelf"><a class="card" href="lady-gaga/index.html" data-cover="1837310866" data-name="Lady Gaga" data-record="MAYHEM" data-year="2025" data-tint="#ff6355" style="--tint:#ff6355">
+<div class="photo"><img src="assets/lady-gaga.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">01</span><div class="bio"><strong>Lady Gaga</strong><small><span lang="en">Art pop · Theatre</span><span lang="zh-CN">艺术流行 · 剧场</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="raye/index.html" data-cover="1871085677" data-name="RAYE" data-record="THIS MUSIC MAY CONTAIN HOPE." data-year="2026" data-tint="#ffb766" style="--tint:#ffb766">
+<div class="photo"><img src="raye/elle-curls.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">02</span><div class="bio"><strong>RAYE</strong><small><span lang="en">Soul · Jazz</span><span lang="zh-CN">灵魂乐 · 爵士</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="tate-mcrae/index.html" data-cover="1801831565" data-name="Tate McRae" data-record="So Close To What" data-year="2025" data-tint="#a7c4fd" style="--tint:#a7c4fd">
+<div class="photo"><img src="tate-mcrae/portrait-gold.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">03</span><div class="bio"><strong>Tate McRae</strong><small><span lang="en">Dance pop · R&amp;B</span><span lang="zh-CN">舞曲流行 · 节奏布鲁斯</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="doja-cat/index.html" data-cover="1573475827" data-name="Doja Cat" data-record="Planet Her" data-year="2021" data-tint="#ff7394" style="--tint:#ff7394">
+<div class="photo"><img src="assets/doja-cat.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">04</span><div class="bio"><strong>Doja Cat</strong><small><span lang="en">Rap · Pop</span><span lang="zh-CN">说唱 · 流行</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="charli-xcx/index.html" data-cover="1739079974" data-name="Charli xcx" data-record="BRAT" data-year="2024" data-tint="#c1ed58" style="--tint:#c1ed58">
+<div class="photo"><img src="charli-xcx/portrait-fur.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">05</span><div class="bio"><strong>Charli xcx</strong><small><span lang="en">Club · Electronic</span><span lang="zh-CN">俱乐部 · 电子</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="ariana-grande/index.html" data-cover="1399202900" data-name="Ariana Grande" data-record="Sweetener" data-year="2018" data-tint="#e6adf4" style="--tint:#e6adf4">
+<div class="photo"><img src="assets/ariana-grande.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">06</span><div class="bio"><strong>Ariana Grande</strong><small><span lang="en">Pop · Vocal R&amp;B</span><span lang="zh-CN">流行 · 节奏布鲁斯</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="the-weeknd/index.html" data-cover="1499385848" data-name="The Weeknd" data-record="After Hours" data-year="2020" data-tint="#fe625b" style="--tint:#fe625b">
+<div class="photo"><img src="assets/the-weeknd.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">07</span><div class="bio"><strong>The Weeknd</strong><small><span lang="en">R&amp;B · Synth pop</span><span lang="zh-CN">节奏布鲁斯 · 合成器流行</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="dua-lipa/index.html" data-cover="1745741774" data-name="Dua Lipa" data-record="Radical Optimism" data-year="2024" data-tint="#6cdbe0" style="--tint:#6cdbe0">
+<div class="photo"><img src="assets/dua-lipa.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">08</span><div class="bio"><strong>Dua Lipa</strong><small><span lang="en">Disco · Dance pop</span><span lang="zh-CN">迪斯科 · 舞曲流行</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="beyonce/index.html" data-cover="1636789969" data-name="Beyoncé" data-record="RENAISSANCE" data-year="2022" data-tint="#efbf73" style="--tint:#efbf73">
+<div class="photo"><img src="assets/beyonce.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">09</span><div class="bio"><strong>Beyoncé</strong><small><span lang="en">R&amp;B · Dance · Country</span><span lang="zh-CN">节奏布鲁斯 · 舞曲 · 乡村</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+<a class="card" href="adele/index.html" data-cover="1590035691" data-name="Adele" data-record="30" data-year="2021" data-tint="#dabd9a" style="--tint:#dabd9a">
+<div class="photo"><img src="assets/adele.jpg" width="500" height="500" alt="" loading="lazy"></div>
+<span class="idx">10</span><div class="bio"><strong>Adele</strong><small><span lang="en">Soul · Piano</span><span lang="zh-CN">灵魂乐 · 钢琴</span></small></div>
+<span class="go"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+</div></section><section class="wrap pad" id="notes"><div class="heading"><h2><span lang="en">New &amp; notable</span><span lang="zh-CN">近期动态</span></h2><span class="checked"><span lang="en">Updated 14 Dec 2026</span><span lang="zh-CN">更新于 2026 年 12 月 14 日</span></span></div><article class="update" style="--tint:#e6adf4">
+<div class="stamp"><time datetime="2026-12-12"><span lang="en">12 Dec 2026</span><span lang="zh-CN">2026 年 12 月 12 日</span></time> <small><span lang="en">Live album</span><span lang="zh-CN">现场专辑</span></small></div>
+<div><a class="by" href="ariana-grande/index.html">Ariana Grande</a><h3>the eternal sunshine tour live</h3><p><span lang="en">The 24-track concert release revisits eternal sunshine and earlier hits. It also makes room for “hate that i made you love me” from petal.</span><span lang="zh-CN">这张收录 24 首曲目的巡演现场专辑重访了《eternal sunshine》和早期作品，也收录了《petal》里的《hate that i made you love me》。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/the-eternal-sunshine-tour-live/6839353606" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#ffb766">
+<div class="stamp"><time datetime="2026-12-11"><span lang="en">11 Dec 2026</span><span lang="zh-CN">2026 年 12 月 11 日</span></time> <small><span lang="en">Live album</span><span lang="zh-CN">现场专辑</span></small></div>
+<div><a class="by" href="raye/index.html">RAYE</a><h3>THIS SYMPHONY MAY CONTAIN HOPE.</h3><p><span lang="en">Back at the Royal Albert Hall, RAYE brings the Heritage Orchestra, Flames Collective and organist Anna Lapwood into a 24-track performance of her second album and more.</span><span lang="zh-CN">RAYE 重返皇家阿尔伯特音乐厅，与 Heritage Orchestra、Flames Collective 和管风琴家 Anna Lapwood 合作。这张收录 24 首曲目的现场专辑以第二张录音室专辑为主线。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/this-symphony-may-contain-hope/6844822230" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#fe625b">
+<div class="stamp"><time datetime="2026-12-10"><span lang="en">10 Dec 2026</span><span lang="zh-CN">2026 年 12 月 10 日</span></time> <small><span lang="en">Soundtrack</span><span lang="zh-CN">原声单曲</span></small></div>
+<div><a class="by" href="the-weeknd/index.html">The Weeknd</a><h3>My Only Vice</h3><p><span lang="en">Justice and The Weeknd reunite on “My Only Vice” from the Grand Theft Auto VI original score. Their earlier collaboration “Wake Me Up” opens Hurry Up Tomorrow.</span><span lang="zh-CN">Justice 和 The Weeknd 再度合作，为《侠盗猎车手 VI》原声配乐带来《My Only Vice》。此前双方合作的《Wake Me Up》是《Hurry Up Tomorrow》的开场曲。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/my-only-vice-from-gtavi-original-score-single/6845255712" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><details class="more"><summary><span class="closed"><span lang="en">All 10 notes</span><span lang="zh-CN">展开全部 10 条动态</span></span><span class="open"><span lang="en">Show fewer</span><span lang="zh-CN">收起动态</span></span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></summary><article class="update" style="--tint:#ff7394">
+<div class="stamp"><time datetime="2026-12-01"><span lang="en">01 Dec 2026</span><span lang="zh-CN">2026 年 12 月 1 日</span></time> <small><span lang="en">Tour finale</span><span lang="zh-CN">巡演收官</span></small></div>
+<div><a class="by" href="doja-cat/index.html">Doja Cat</a><h3>Tour Ma Vie · New York</h3><p><span lang="en">Doja Cat closed the North American leg of her Tour Ma Vie World Tour at Madison Square Garden in New York. Revisit “Jealous Type” from Vie alongside her 2026 collaboration with Latto, “Okayyy”.</span><span lang="zh-CN">Doja Cat 在纽约麦迪逊广场花园结束了 Tour Ma Vie 世界巡演的北美行程。可以把《Vie》中的《Jealous Type》和她今年与 Latto 合作的《Okayyy》放在一起听。</span></p></div>
+<a class="text-link" href="https://www.ticketmaster.com/doja-cat-tickets/artist/2062205" target="_blank" rel="noopener noreferrer">Ticketmaster <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#6cdbe0">
+<div class="stamp"><time datetime="2026-11-19"><span lang="en">19 Nov 2026</span><span lang="zh-CN">2026 年 11 月 19 日</span></time> <small><span lang="en">Soundtrack</span><span lang="zh-CN">原声单曲</span></small></div>
+<div><a class="by" href="dua-lipa/index.html">Dua Lipa</a><h3>Go Easy</h3><p><span lang="en">Dua Lipa’s “Go Easy” appears on Grand Theft Auto VI: The Album. For another side of her soundtrack work, go back to “Dance The Night” from Barbie.</span><span lang="zh-CN">Dua Lipa 的《Go Easy》收录于《侠盗猎车手 VI》原声专辑。想听她原声作品的另一面，可以回到电影《芭比》的《Dance The Night》。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/go-easy-from-gtavi-the-album-single/6836485593" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#dabd9a">
+<div class="stamp"><time datetime="2026-11-19"><span lang="en">19 Nov 2026</span><span lang="zh-CN">2026 年 11 月 19 日</span></time> <small><span lang="en">Retrospective</span><span lang="zh-CN">周年回顾</span></small></div>
+<div><a class="by" href="adele/index.html">Adele</a><h3>30 · Five years on</h3><p><span lang="en">Five years after its November 2021 release, revisit 30 through “My Little Love” and “To Be Loved”. Listen for the moments when conversation gives way to song.</span><span lang="zh-CN">《30》于 2021 年 11 月 19 日发行。五周年之际，重听原版里的《My Little Love》和《To Be Loved》，留意独白与歌声的衔接。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/30/1590035691" target="_blank" rel="noopener noreferrer"><span lang="en">Original album</span><span lang="zh-CN">原版专辑</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#a7c4fd">
+<div class="stamp"><time datetime="2026-10-21"><span lang="en">21 Oct 2026</span><span lang="zh-CN">2026 年 10 月 21 日</span></time> <small><span lang="en">Live single</span><span lang="zh-CN">现场单曲</span></small></div>
+<div><a class="by" href="tate-mcrae/index.html">Tate McRae</a><h3>Housewife (Live)</h3><p><span lang="en">The studio single arrived on October 15. Six days later, McRae released the version from the 2026 Victoria’s Secret Fashion Show.</span><span lang="zh-CN">录音室单曲于 10 月 15 日发行。六天后，Tate 又释出了在 2026 年维多利亚的秘密时装秀上演出的现场版本。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/housewife-live-from-the-victorias-secret-fashion-show/6825557427" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#c1ed58">
+<div class="stamp"><time datetime="2026-09-24"><span lang="en">24 Sep 2026</span><span lang="zh-CN">2026 年 9 月 24 日</span></time> <small><span lang="en">Collaboration</span><span lang="zh-CN">合作单曲</span></small></div>
+<div><a class="by" href="charli-xcx/index.html">Charli xcx</a><h3>Danceteria Afterhours</h3><p><span lang="en">Madonna and Charli xcx meet on “Danceteria Afterhours”. Charli’s other 2026 releases include Wuthering Heights and Music, Fashion, Film.</span><span lang="zh-CN">Madonna 与 Charli xcx 合作发行《Danceteria Afterhours》。今年她还带来了《Wuthering Heights》和《Music, Fashion, Film》。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/danceteria-afterhours-single/6812516285" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#efbf73">
+<div class="stamp"><time datetime="2026-09-04"><span lang="en">04 Sep 2026</span><span lang="zh-CN">2026 年 9 月 4 日</span></time> <small><span lang="en">Anniversary edition</span><span lang="zh-CN">周年版</span></small></div>
+<div><a class="by" href="beyonce/index.html">Beyoncé</a><h3>B’DAY · 20th Anniversary</h3><p><span lang="en">B’DAY returns in a 31-track deluxe edition for its twentieth anniversary. Start with “Déjà Vu” and “Irreplaceable”, then explore the rest of the expanded set.</span><span lang="zh-CN">《B’DAY》发行二十周年之际，Beyoncé 推出收录 31 首曲目的豪华版。可以从《Déjà Vu》和《Irreplaceable》开始，再慢慢听完整个加长版本。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/bday-20th-anniversary-deluxe-edition/6808332952" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article><article class="update" style="--tint:#ff6355">
+<div class="stamp"><time datetime="2026-05-14"><span lang="en">14 May 2026</span><span lang="zh-CN">2026 年 5 月 14 日</span></time> <small><span lang="en">Live album</span><span lang="zh-CN">现场专辑</span></small></div>
+<div><a class="by" href="lady-gaga/index.html">Lady Gaga</a><h3>MAYHEM Requiem</h3><p><span lang="en">Gaga rebuilt MAYHEM for Apple Music Live. Listen to how the piano changes the weight of the vocal lines, then go back to the studio versions.</span><span lang="zh-CN">Gaga 为 Apple Music Live 重新编排了《MAYHEM》。先听钢琴如何托起人声，再与录音室版本对照。</span></p></div>
+<a class="text-link" href="https://music.apple.com/us/album/apple-music-live-mayhem-requiem/6768201775" target="_blank" rel="noopener noreferrer"><span lang="en">Apple Music</span><span lang="zh-CN">Apple Music</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article></details></section></main><footer class="wrap"><span>After Hours &nbsp; / &nbsp; Weiyi Li</span>
+<span><span lang="en">Unofficial fan collection · Art belongs to its respective owners.</span><span lang="zh-CN">个人非官方音乐收藏 · 图片版权归原作者所有</span></span>
+<a href="../index.html"><span lang="en">Academic homepage</span><span lang="zh-CN">学术主页</span> <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a href="#top"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer></body></html>
